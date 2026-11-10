@@ -1,4 +1,4 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
 ;;;   Startup & Performance (Set early!)
 ;;;
@@ -421,16 +421,50 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(elfeed-feeds
+   '("https://www.astralcodexten.com/feed"
+     "https://austinkleon.substack.com/feed"
+     "https://ciechanow.ski/atom.xml"
+     "https://www.bretthall.org/1/feed"
+     "http://feeds.feedburner.com/collabfund"
+     "http://dcubed.dilipdsouza.com/feeds/posts/default"
+     "https://digitalnative.substack.com/feed"
+     "https://www.henrikkarlsson.xyz/feed" "https://fs.blog/feed/"
+     "https://adamgrant.substack.com/feed"
+     "https://shorts.growthx.club/feed"
+     "https://lethain.com/feeds.xml" "https://jvns.ca/atom.xml"
+     "https://www.lennysnewsletter.com/feed"
+     "https://www.lesswrong.com/feed.xml?view=curated-rss"
+     "https://feeds.feedblitz.com/marginalrevolution"
+     "https://navalsarchive.substack.com/feed"
+     "https://www.noahpinion.blog/feed" "https://ntietz.com/atom.xml"
+     "https://kristenberman.substack.com/feed"
+     "https://protesilaos.com/master.xml"
+     "https://api.quantamagazine.org/feed/"
+     "https://studio.ribbonfarm.com/feed"
+     "https://www.robinsloan.com/feed.xml"
+     "https://rootsofprogress.org/feed.xml"
+     "https://sashachapin.substack.com/feed"
+     "https://showandtellnewsletter.substack.com/feed"
+     "https://newsletter.theindianotes.com/feed"
+     "https://theindianpivot.substack.com/feed"
+     "https://blog.theleapjournal.org/feeds/posts/default"
+     "https://newsletter.pragmaticengineer.com/feed"
+     "https://feedpress.me/thetechnium"
+     "https://tigerfeathers.substack.com/feed"
+     "https://max.levch.in/rss"))
  '(package-selected-packages
    '(apheleia auto-package-update avy cape consult-denote consult-eglot
               corfu-terminal crux dart-mode denote-journal
-              doom-modeline doom-themes embark-consult emmet-mode
+              doom-modeline doom-themes elfeed elfeed-goodies
+              elfeed-org embark-consult emmet-mode
               exec-path-from-shell highlight-indent-guides indent-bars
               json-mode kind-icon magit marginalia markdown-mode
               modus-themes nerd-icons-completion nerd-icons-dired
-              orderless org-download org-modern rainbow-delimiters
-              rainbow-mode spacious-padding surround swift-mode
-              uv-mode vertico wgrep yaml-mode)))
+              orderless org-download org-modern org-transclusion
+              racket-mode rainbow-delimiters rainbow-mode
+              spacious-padding surround swift-mode uv-mode vertico
+              wgrep yaml-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -445,9 +479,9 @@
   (set-face-attribute 'corfu-default nil :family "ComicShannsMono Nerd Font Mono" :weight 'regular :height 130))
 
  ((equal system-type 'gnu/linux)
-  (set-face-attribute 'default nil :family "ComicShannsMono Nerd Font Mono" :weight 'Regular :height 120)
-  (set-face-attribute 'variable-pitch nil :family "ComicShannsMono Nerd Font Mono" :weight 'Regular :height 120)
-  (set-face-attribute 'corfu-default nil :family "ComicShannsMono Nerd Font Mono" :weight 'Regular :height 120))
+  (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110)
+  (set-face-attribute 'variable-pitch nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110)
+  (set-face-attribute 'corfu-default nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110))
 
  ((equal system-type 'windows-nt)
   (set-face-attribute 'default nil :family "AdwaitaMono Nerd Font Mono" :weight 'regular :height 110)
@@ -643,7 +677,13 @@
   (when (eq system-type 'darwin)
     (setq org-download-screenshot-method "/usr/local/bin/pngpaste %s")))
 
-
+;; Testing: Org transclude
+;; linking one org file contents in a different org file. When the content of one file are refreshed other file contents are updated as well
+(use-package org-transclusion
+  :after org
+  :bind (("S-<f12>" . org-transclusion-add)
+         ("C-c t m" . org-transclusion-transient-menu)
+         ("C-c t t" . org-transclusion-mode)))
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
 ;;;   Development Environments & Treesitter
@@ -809,7 +849,7 @@
 ;;   :ensure t
 ;;   :config
 ;;   (evil-commentary-mode))
-
+;;   (set-window-text-height (get-buffer-window) (round (* 0.7 (frame-height)))))
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Dart programming
 (use-package dart-mode
@@ -820,3 +860,40 @@
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs
                  '(dart-mode . ("dart" "language-server" "--protocol=lsp")))))
+
+;; racket programming
+(use-package racket-mode
+  :ensure t
+  :hook (racket-mode . eglot-ensure)
+  :config
+  ;; Ensure Eglot knows how to start the Racket language server
+  (with-eval-after-load 'eglot
+    (add-to-list 'eglot-server-programs
+                 '(racket-mode . ("racket" "-l" "racket-langserver")))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Elfeed configuration
+(use-package elfeed
+  :ensure t
+  :bind
+  ("C-c e f" . elfeed)
+  :custom
+  (elfeed-db-directory
+   (expand-file-name "elfeed" user-emacs-directory))
+  (elfeed-show-entry-switch 'display-buffer)
+  :hook
+  (elfeed-search-mode . elfeed-update))
+(add-hook 'elfeed-show-mode-hook 'visual-line-mode)
+;; elfeed org
+(use-package elfeed-org
+  :ensure t
+  :config
+  (elfeed-org)
+  :custom
+  (rmh-elfeed-org-files '("~/.emacs.d/elfeed/elfeed-data.opml")))
+;; ;;elfeed goodies
+(use-package elfeed-goodies
+  :ensure t
+  :after elfeed
+  :config
+  (elfeed-goodies/setup))
