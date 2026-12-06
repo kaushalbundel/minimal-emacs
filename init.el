@@ -1,4 +1,4 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;  -*- lexical-binding: t; -*-
 ;;;
 ;;;   Startup & Performance (Set early!)
 ;;;
@@ -248,7 +248,7 @@
   ;; for treemacs users
   (doom-themes-treemacs-theme "doom-atom") ; use "doom-colors" for less minimal icon theme
   :config
-  (load-theme 'doom-one t)
+  (load-theme 'modus-operandi-tinted t)
 
   ;; Enable flashing mode-line on errors
   (doom-themes-visual-bell-config)
@@ -464,7 +464,7 @@
               orderless org-download org-modern org-transclusion
               racket-mode rainbow-delimiters rainbow-mode
               spacious-padding surround swift-mode uv-mode vertico
-              wgrep yaml-mode)))
+              web-mode wgrep yaml-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -474,9 +474,9 @@
 
 (cond
  ((equal system-type 'darwin)
-  (set-face-attribute 'default nil :family "ComicShannsMono Nerd Font Mono" :weight 'regular :height 130)
-  (set-face-attribute 'variable-pitch nil :family "ComicShannsMono Nerd Font Mono" :weight 'regular :height 130)
-  (set-face-attribute 'corfu-default nil :family "ComicShannsMono Nerd Font Mono" :weight 'regular :height 130))
+  (set-face-attribute 'default nil :family "0xProto Nerd Font" :weight 'regular :height 120)
+  (set-face-attribute 'variable-pitch nil :family "0xProto Nerd Font" :weight 'regular :height 120)
+  (set-face-attribute 'corfu-default nil :family "0xProto Nerd Font" :weight 'regular :height 120))
 
  ((equal system-type 'gnu/linux)
   (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110)
@@ -871,6 +871,31 @@
     (add-to-list 'eglot-server-programs
                  '(racket-mode . ("racket" "-l" "racket-langserver")))))
 
+;; web model
+(use-package web-mode
+  :ensure t
+  :mode (("\\.jsx\\'" . web-mode)
+         ("\\.tsx\\'" . web-mode))
+         ;; Uncomment the line below if you write JSX inside standard .js files:
+         ;; ("\\.js\\'"  . web-mode)
+  :custom
+  ;; Use 2-space indentation across JS, CSS, and HTML/JSX markup
+  (web-mode-markup-indent-offset 2)
+  (web-mode-css-indent-offset 2)
+  (web-mode-code-indent-offset 2)
+
+  ;; Auto-close JSX tags and quotes
+  (web-mode-enable-auto-closing t)
+  (web-mode-enable-auto-pairing t)
+  (web-mode-enable-auto-quoting t)
+
+  ;; Highlight matching JSX tags and current element
+  (web-mode-enable-current-element-highlight t)
+  :config
+  ;; Force JSX content-type for .js files so JSX syntax highlights properly
+  (setq web-mode-content-types-alist
+        '(("jsx" . "\\.js[x]?\\'"))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Elfeed configuration
 (use-package elfeed
@@ -892,8 +917,8 @@
   :custom
   (rmh-elfeed-org-files '("~/.emacs.d/elfeed/elfeed-data.opml")))
 ;; ;;elfeed goodies
-(use-package elfeed-goodies
-  :ensure t
-  :after elfeed
-  :config
-  (elfeed-goodies/setup))
+;; (use-package elfeed-goodies
+;;   :ensure t
+;;   :after elfeed
+;;   :config
+;;   (elfeed-goodies/setup))
