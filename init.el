@@ -479,9 +479,9 @@
   (set-face-attribute 'corfu-default nil :family "0xProto Nerd Font" :weight 'regular :height 120))
 
  ((equal system-type 'gnu/linux)
-  (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110)
-  (set-face-attribute 'variable-pitch nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110)
-  (set-face-attribute 'corfu-default nil :family "JetBrainsMono Nerd Font" :weight 'Regular :height 110))
+  (set-face-attribute 'default nil :family "0xProto Nerd Font" :weight 'Regular :height 110)
+  (set-face-attribute 'variable-pitch nil :family "0xProto Nerd Font" :weight 'Regular :height 110)
+  (set-face-attribute 'corfu-default nil :family "0xProto Nerd Font" :weight 'Regular :height 110))
 
  ((equal system-type 'windows-nt)
   (set-face-attribute 'default nil :family "AdwaitaMono Nerd Font Mono" :weight 'regular :height 110)
