@@ -461,10 +461,10 @@
               exec-path-from-shell highlight-indent-guides indent-bars
               json-mode kind-icon magit marginalia markdown-mode
               modus-themes nerd-icons-completion nerd-icons-dired
-              orderless org-download org-modern org-transclusion
-              racket-mode rainbow-delimiters rainbow-mode
-              spacious-padding surround swift-mode uv-mode vertico
-              web-mode wgrep yaml-mode)))
+              olivetti orderless org-download org-modern
+              org-transclusion racket-mode rainbow-delimiters
+              rainbow-mode spacious-padding surround swift-mode
+              uv-mode vertico web-mode wgrep yaml-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -898,6 +898,13 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Elfeed configuration
+(defun my/elfeed-display-buffer (buf &optional _action)
+  "Display Elfeed article in a wider window."
+  (let ((window (display-buffer
+                 buf
+                 `((display-buffer-pop-up-window)
+                   (window-width . 0.7)))))
+    (select-window window)))
 (use-package elfeed
   :ensure t
   :bind
@@ -907,7 +914,11 @@
    (expand-file-name "elfeed" user-emacs-directory))
   (elfeed-show-entry-switch 'display-buffer)
   :hook
-  (elfeed-search-mode . elfeed-update))
+  ((elfeed-search-mode . elfeed-update)
+   (elfeed-show-mode . olivetti-mode))
+  :config
+  (setq elfeed-show-entry-switch #'my/elfeed-display-buffer))
+
 (add-hook 'elfeed-show-mode-hook 'visual-line-mode)
 ;; elfeed org
 (use-package elfeed-org
@@ -922,3 +933,16 @@
 ;;   :after elfeed
 ;;   :config
 ;;   (elfeed-goodies/setup))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Reading Mode (Olivetti Mode)
+(use-package olivetti
+  :ensure t
+  :defer t
+  :custom
+  (olivetti-body-width 100)
+  (olivetti-minimum-body-width 80)
+  (olivetti-style 'fancy)
+  (olivetti-recall-visual-line-mode-entry-state t)
+  :bind
+  ("C-c o" . olivetti-mode))
