@@ -39,7 +39,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; transparency testing
-(add-to-list 'default-frame-alist '(alpha-background . 98))
+;;(add-to-list 'default-frame-alist '(alpha-background . 98))
 (setopt inhibit-splash-screen t)
 (setopt initial-major-mode 'fundamental-mode)
 (setopt display-time-default-load-average nil)
@@ -413,6 +413,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (use-package wgrep
+  :defer t
   :config
   (setq wgrep-auto-save-buffer t))
 
@@ -693,23 +694,24 @@
 (use-package emacs
   :ensure nil
   :hook ((prog-mode . electric-pair-mode))
-  :config
-  (setq major-mode-remap-alist
-        '((yaml-mode . yaml-ts-mode)
-          (bash-mode . bash-ts-mode)
-          (javascript-mode . js-ts-mode)
-          (typescript-mode . typescript-ts-mode)
-          (json-mode . json-ts-mode)
-          (css-mode . css-ts-mode)
-          (python-mode . python-ts-mode)
-          (go-mode . go-ts-mode)
-          (rust-mode . rust-ts-mode))))
+  ;; :config
+  ;; (setq major-mode-remap-alist
+  ;;       '((yaml-mode . yaml-ts-mode)
+  ;;         (bash-mode . bash-ts-mode)
+  ;;         (javascript-mode . js-ts-mode)
+  ;;         (typescript-mode . typescript-ts-mode)
+  ;;         (json-mode . json-ts-mode)
+  ;;         (css-mode . css-ts-mode)
+  ;;         (python-mode . python-ts-mode)
+  ;;         (go-mode . go-ts-mode)
+  ;;         (rust-mode . rust-ts-mode)))
+  )
 
 ;; swift programming
-(use-package swift-mode
-  :ensure t
-  :mode "\\.swift\\'"
-  :interpreter "swift")
+;; (use-package swift-mode
+;;   :ensure t
+;;   :mode "\\.swift\\'"
+;;   :interpreter "swift")
 
 
 (use-package magit
@@ -718,8 +720,10 @@
 (use-package markdown-mode
   :hook ((markdown-mode . visual-line-mode)))
 
-(use-package yaml-mode)
-(use-package json-mode)
+(use-package yaml-mode
+  :mode "\\.yaml\\'")
+(use-package json-mode
+  :mode "\\.json\\'")
 
 ;; compilation shortcuts applicable for prog mode
 ;; Meta Note: all generic prog mode related keyword bindings should come here
@@ -733,66 +737,66 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(use-package eglot
-  :ensure nil
-  :bind (:map eglot-mode-map
-              ("C-c l r" . eglot-rename)
-              ("C-c l a" . eglot-code-actions)
-              ("C-c l f" . eglot-format))
-  :config
-  (fset #'jsonrpc--log-event #'ignore)
-  (setq eglot-events-buffer-size 0)
-  (add-to-list 'eglot-server-programs
-               '(python-ts-mode . ("pyright-langserver" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '(js-ts-mode . ("typescript-language-server" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '(css-ts-mode . ("vscode-css-language-server" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '((go-mode go-ts-mode) . ("gopls")))
-  (add-to-list 'eglot-server-programs
-               '(swift-mode . ("xcrun" "sourcekit-lsp"))))
+;; (use-package eglot
+;;   :ensure nil
+;;   :bind (:map eglot-mode-map
+;;               ("C-c l r" . eglot-rename)
+;;               ("C-c l a" . eglot-code-actions)
+;;               ("C-c l f" . eglot-format))
+;;   :config
+;;   (fset #'jsonrpc--log-event #'ignore)
+;;   (setq eglot-events-buffer-size 0)
+;;   (add-to-list 'eglot-server-programs
+;;                '(python-ts-mode . ("pyright-langserver" "--stdio")))
+;;   (add-to-list 'eglot-server-programs
+;;                '(js-ts-mode . ("typescript-language-server" "--stdio")))
+;;   (add-to-list 'eglot-server-programs
+;;                '(css-ts-mode . ("vscode-css-language-server" "--stdio")))
+;;   (add-to-list 'eglot-server-programs
+;;                '((go-mode go-ts-mode) . ("gopls")))
+;;   (add-to-list 'eglot-server-programs
+;;                '(swift-mode . ("xcrun" "sourcekit-lsp"))))
 
-;; Prefer apheleia for asynchronous, non-blocking auto-formatting
-(use-package apheleia
-  :defer t
-  :config
-  (apheleia-global-mode +1))
+;; ;; Prefer apheleia for asynchronous, non-blocking auto-formatting
+;; (use-package apheleia
+;;   :defer t
+;;   :config
+;;   (apheleia-global-mode +1))
 
-;; uv-mode keybindings clashing with org mode related keybindings, hence the function
-(use-package uv-mode
-  :preface
-  (defun kaushal/uv-mode-activate-unless-org ()
-    "Activate `uv-mode' only if we aren't in an Org source editing buffer."
-    (unless (bound-and-true-p org-src-mode)
-      (uv-mode-auto-activate-hook)))
-  :hook (python-mode . kaushal/uv-mode-activate-unless-org))
+;; ;; uv-mode keybindings clashing with org mode related keybindings, hence the function
+;; (use-package uv-mode
+;;   :preface
+;;   (defun kaushal/uv-mode-activate-unless-org ()
+;;     "Activate `uv-mode' only if we aren't in an Org source editing buffer."
+;;     (unless (bound-and-true-p org-src-mode)
+;;       (uv-mode-auto-activate-hook)))
+;;   :hook (python-mode . kaushal/uv-mode-activate-unless-org))
 
-(use-package emmet-mode
-  :hook ((sgml-mode-hook . emmet-mode)
-         (css-mode-hook . emmet-mode)
-         (web-mode . emmet-mode)))
+;; (use-package emmet-mode
+;;   :hook ((sgml-mode-hook . emmet-mode)
+;;          (css-mode-hook . emmet-mode)
+;;          (web-mode . emmet-mode)))
 
-(cond
- ((equal system-type 'darwin)
-  (use-package highlight-indent-guides
-    :hook (prog-mode . highlight-indent-guides-mode)
-    :config
-    (setopt highlight-indent-guides-method 'character
-            highlight-indent-guides-responsive 'top)))
- ((memq system-type '(gnu/linux windows-nt))
-  (use-package indent-bars
-    :hook (prog-mode . indent-bars-mode)
-    :config
-    (setq
-     indent-bars-color '(highlight :face-bg t :blend 0.15)
-     indent-bars-pattern "."
-     indent-bars-width-frac 0.1
-     indent-bars-pad-frac 0.1
-     indent-bars-zigzag nil
-     indent-bars-color-by-depth '(:regexp "outline-\\([0-9]+\\)" :blend 1)
-     indent-bars-highlight-current-depth '(:blend 0.5)
-     indent-bars-display-on-blank-lines nil))))
+;; (cond
+;;  ((equal system-type 'darwin)
+;;   (use-package highlight-indent-guides
+;;     :hook (prog-mode . highlight-indent-guides-mode)
+;;     :config
+;;     (setopt highlight-indent-guides-method 'character
+;;             highlight-indent-guides-responsive 'top)))
+;;  ((memq system-type '(gnu/linux windows-nt))
+;;   (use-package indent-bars
+;;     :hook (prog-mode . indent-bars-mode)
+;;     :config
+;;     (setq
+;;      indent-bars-color '(highlight :face-bg t :blend 0.15)
+;;      indent-bars-pattern "."
+;;      indent-bars-width-frac 0.1
+;;      indent-bars-pad-frac 0.1
+;;      indent-bars-zigzag nil
+;;      indent-bars-color-by-depth '(:regexp "outline-\\([0-9]+\\)" :blend 1)
+;;      indent-bars-highlight-current-depth '(:blend 0.5)
+;;      indent-bars-display-on-blank-lines nil))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -852,49 +856,49 @@
 ;;   (set-window-text-height (get-buffer-window) (round (* 0.7 (frame-height)))))
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Dart programming
-(use-package dart-mode
-  :ensure t
-  :hook (dart-mode . eglot-ensure)
-  :config
-  ;; Tell Eglot how to spawn the Dart Analysis Server
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '(dart-mode . ("dart" "language-server" "--protocol=lsp")))))
+;; (use-package dart-mode
+;;   :ensure t
+;;   :hook (dart-mode . eglot-ensure)
+;;   :config
+;;   ;; Tell Eglot how to spawn the Dart Analysis Server
+;;   (with-eval-after-load 'eglot
+;;     (add-to-list 'eglot-server-programs
+;;                  '(dart-mode . ("dart" "language-server" "--protocol=lsp")))))
 
-;; racket programming
-(use-package racket-mode
-  :ensure t
-  :hook (racket-mode . eglot-ensure)
-  :config
-  ;; Ensure Eglot knows how to start the Racket language server
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '(racket-mode . ("racket" "-l" "racket-langserver")))))
+;; ;; racket programming
+;; (use-package racket-mode
+;;   :ensure t
+;;   :hook (racket-mode . eglot-ensure)
+;;   :config
+;;   ;; Ensure Eglot knows how to start the Racket language server
+;;   (with-eval-after-load 'eglot
+;;     (add-to-list 'eglot-server-programs
+;;                  '(racket-mode . ("racket" "-l" "racket-langserver")))))
 
 ;; web model
-(use-package web-mode
-  :ensure t
-  :mode (("\\.jsx\\'" . web-mode)
-         ("\\.tsx\\'" . web-mode))
-         ;; Uncomment the line below if you write JSX inside standard .js files:
-         ;; ("\\.js\\'"  . web-mode)
-  :custom
-  ;; Use 2-space indentation across JS, CSS, and HTML/JSX markup
-  (web-mode-markup-indent-offset 2)
-  (web-mode-css-indent-offset 2)
-  (web-mode-code-indent-offset 2)
+;; (use-package web-mode
+;;   :ensure t
+;;   :mode (("\\.jsx\\'" . web-mode)
+;;          ("\\.tsx\\'" . web-mode))
+;;          ;; Uncomment the line below if you write JSX inside standard .js files:
+;;          ;; ("\\.js\\'"  . web-mode)
+;;   :custom
+;;   ;; Use 2-space indentation across JS, CSS, and HTML/JSX markup
+;;   (web-mode-markup-indent-offset 2)
+;;   (web-mode-css-indent-offset 2)
+;;   (web-mode-code-indent-offset 2)
 
-  ;; Auto-close JSX tags and quotes
-  (web-mode-enable-auto-closing t)
-  (web-mode-enable-auto-pairing t)
-  (web-mode-enable-auto-quoting t)
+;;   ;; Auto-close JSX tags and quotes
+;;   (web-mode-enable-auto-closing t)
+;;   (web-mode-enable-auto-pairing t)
+;;   (web-mode-enable-auto-quoting t)
 
-  ;; Highlight matching JSX tags and current element
-  (web-mode-enable-current-element-highlight t)
-  :config
-  ;; Force JSX content-type for .js files so JSX syntax highlights properly
-  (setq web-mode-content-types-alist
-        '(("jsx" . "\\.js[x]?\\'"))))
+;;   ;; Highlight matching JSX tags and current element
+;;   (web-mode-enable-current-element-highlight t)
+;;   :config
+;;   ;; Force JSX content-type for .js files so JSX syntax highlights properly
+;;   (setq web-mode-content-types-alist
+;;         '(("jsx" . "\\.js[x]?\\'"))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Elfeed configuration
@@ -926,7 +930,10 @@
   :config
   (elfeed-org)
   :custom
-  (rmh-elfeed-org-files '("~/.emacs.d/elfeed/elfeed-data.opml")))
+  (if (equal system-type 'windows-nt)
+      (rmh-elfeed-org-files '("C:/Users/kaushal/AppData/Roaming/.emacs.d/elfeed/elfeed.org"))
+    (rmh-elfeed-org-files '("~/.emacs.d/elfeed/elfeed-data.opml"))))
+
 ;; ;;elfeed goodies
 ;; (use-package elfeed-goodies
 ;;   :ensure t
@@ -940,7 +947,7 @@
   :ensure t
   :defer t
   :custom
-  (olivetti-body-width 100)
+  (olivetti-body-width 120)
   (olivetti-minimum-body-width 80)
   (olivetti-style 'fancy)
   (olivetti-recall-visual-line-mode-entry-state t)
